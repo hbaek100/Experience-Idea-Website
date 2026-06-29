@@ -1,0 +1,849 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bridge — Helping Teens with Crohn's Own Their Health</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            teal: { 950: '#042f2e', 900: '#134e4a', 800: '#115e59', 700: '#0d9488', 600: '#0f766e', 50: '#f0fdfa', 100: '#ccfbf1' },
+            sage: { DEFAULT: '#d1e7dd', light: '#ecfdf5' },
+            coral: { DEFAULT: '#f87171', soft: '#fee2e2' },
+            amber: { DEFAULT: '#f59e0b', soft: '#fff7ed' },
+            slate: { 850: '#1e293b' }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Outfit', 'system-ui', 'sans-serif'],
+          },
+          borderRadius: { '4xl': '2rem', '5xl': '2.5rem' }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', system-ui, sans-serif; background-color: #f8fafc; color: #0f172a; -webkit-font-smoothing: antialiased; }
+    ::selection { background: #ccfbf1; color: #042f2e; }
+    .glass { background: rgba(255,255,255,0.65); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid rgba(255,255,255,0.25); }
+    .shadow-soft { box-shadow: 0 25px 50px -12px rgba(13, 148, 136, 0.12), 0 8px 24px -8px rgba(13, 148, 136, 0.08); }
+    .shadow-card { box-shadow: 0 10px 30px -5px rgba(13, 148, 136, 0.08), 0 4px 12px -4px rgba(0,0,0,0.03); }
+    .shadow-card-hover { box-shadow: 0 20px 40px -10px rgba(13, 148, 136, 0.15), 0 8px 20px -6px rgba(0,0,0,0.06); }
+    .gradient-text { background: linear-gradient(135deg, #0f766e, #14b8a6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .blob-shape { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+    .blob-shape-2 { border-radius: 30% 60% 70% 40% / 40% 50% 60% 50%; }
+    .gradient-hero { background: linear-gradient(145deg, #f0fdfa 0%, #ecfdf5 40%, #d1e7dd 100%); }
+    .gradient-mesh { background: radial-gradient(at 10% 20%, rgba(204,251,241,0.4) 0px, transparent 50%), radial-gradient(at 90% 80%, rgba(209,231,221,0.5) 0px, transparent 50%), linear-gradient(180deg, #f8fafc 0%, #ffffff 100%); }
+    .pattern-dots { background-image: radial-gradient(#0d9488 0.5px, transparent 0.5px); background-size: 24px 24px; opacity: 0.35; }
+    .transition-page { transition: opacity 0.35s ease, transform 0.35s ease; }
+    
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 10px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #99f6e4, #5eead4); border-radius: 20px; border: 2px solid #f8fafc; }
+    ::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #5eead4, #2dd4bf); }
+    
+    /* Card hover lift */
+    .lift { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+    .lift:hover { transform: translateY(-4px); }
+    
+    /* Image treatment */
+    .img-cover { object-fit: cover; width: 100%; height: 100%; }
+  </style>
+</head>
+<body class="overflow-x-hidden">
+
+  <!-- Navigation -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 glass transition-all duration-300" aria-label="Main">
+    <div class="max-w-6xl mx-auto px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <a href="#home" onclick="showPage('home')" class="flex items-center gap-3 group" aria-label="Bridge Home">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-600 to-teal-800 text-white flex items-center justify-center shadow-md group-hover:shadow-lg transition-shadow">
+            <i class="fa-solid fa-bridge-water text-lg"></i>
+          </div>
+          <span class="font-display font-bold text-xl tracking-tight text-slate-850">Bridge</span>
+        </a>
+        
+        <div class="hidden md:flex items-center gap-1 bg-teal-950/5 rounded-full px-2 py-1.5">
+          <a href="#mission" onclick="showPage('mission')" class="nav-link px-4 py-2 rounded-full text-sm font-medium text-slate-600 hover:text-teal-700 hover:bg-white transition-all">Our Mission</a>
+          <a href="#how-it-works" onclick="showPage('how-it-works')" class="nav-link px-4 py-2 rounded-full text-sm font-medium text-slate-600 hover:text-teal-700 hover:bg-white transition-all">How It Works</a>
+          <a href="#mentorship" onclick="showPage('mentorship')" class="nav-link px-4 py-2 rounded-full text-sm font-medium text-slate-600 hover:text-teal-700 hover:bg-white transition-all">Mentorship</a>
+          <a href="#learning-hub" onclick="showPage('learning-hub')" class="nav-link px-4 py-2 rounded-full text-sm font-medium text-slate-600 hover:text-teal-700 hover:bg-white transition-all">Learning Hub</a>
+          <a href="#support" onclick="showPage('support')" class="nav-link px-4 py-2 rounded-full text-sm font-medium text-slate-600 hover:text-teal-700 hover:bg-white transition-all">Support</a>
+          <a href="#get-involved" onclick="showPage('get-involved')" class="nav-link ml-1 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-teal-600 to-teal-700 hover:from-teal-700 hover:to-teal-800 shadow-md hover:shadow-lg transition-all">Get Involved</a>
+        </div>
+
+        <button onclick="toggleMobileMenu()" class="md:hidden w-10 h-10 rounded-xl bg-white/60 flex items-center justify-center text-slate-800 hover:bg-white transition" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <i class="fa-solid fa-bars-staggered text-lg"></i>
+        </button>
+      </div>
+    </div>
+    
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white/95 backdrop-blur-xl border-t border-teal-100">
+      <div class="max-w-6xl mx-auto px-6 py-6 flex flex-col gap-1">
+        <a href="#mission" onclick="showPage('mission'); toggleMobileMenu()" class="px-4 py-3 rounded-2xl text-slate-700 hover:bg-teal-50 hover:text-teal-800 font-medium transition">Our Mission</a>
+        <a href="#how-it-works" onclick="showPage('how-it-works'); toggleMobileMenu()" class="px-4 py-3 rounded-2xl text-slate-700 hover:bg-teal-50 hover:text-teal-800 font-medium transition">How It Works</a>
+        <a href="#mentorship" onclick="showPage('mentorship'); toggleMobileMenu()" class="px-4 py-3 rounded-2xl text-slate-700 hover:bg-teal-50 hover:text-teal-800 font-medium transition">Mentorship</a>
+        <a href="#learning-hub" onclick="showPage('learning-hub'); toggleMobileMenu()" class="px-4 py-3 rounded-2xl text-slate-700 hover:bg-teal-50 hover:text-teal-800 font-medium transition">Learning Hub</a>
+        <a href="#support" onclick="showPage('support'); toggleMobileMenu()" class="px-4 py-3 rounded-2xl text-slate-700 hover:bg-teal-50 hover:text-teal-800 font-medium transition">Support</a>
+        <a href="#get-involved" onclick="showPage('get-involved'); toggleMobileMenu()" class="mt-2 px-4 py-4 rounded-2xl text-center font-bold text-white bg-gradient-to-r from-teal-600 to-teal-700 shadow-lg">Get Involved</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="app">
+    <!-- HOME / LANDING -->
+    <section id="home" class="page-section transition-page block">
+      <div class="gradient-hero pt-32 pb-20 lg:pt-44 lg:pb-28 relative overflow-hidden">
+        <div class="absolute inset-0 pattern-dots pointer-events-none"></div>
+        <div class="absolute -top-24 -right-24 w-[500px] h-[500px] bg-teal-300/30 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-32 -left-32 w-[600px] h-[600px] bg-sage/50 rounded-full blur-3xl"></div>
+        
+        <div class="max-w-6xl mx-auto px-6 lg:px-8 relative">
+          <div class="max-w-3xl">
+            <a href="#mission" onclick="showPage('mission')" class="inline-flex items-center gap-2 bg-white/80 backdrop-blur-sm border border-teal-100 rounded-full px-4 py-1.5 text-sm font-medium text-teal-700 shadow-sm mb-8 hover:bg-white transition">
+              <span class="w-2 h-2 rounded-full bg-teal-500 animate-pulse"></span>
+              A nonprofit for teens with Crohn's
+            </a>
+            <h1 class="font-display text-5xl sm:text-6xl lg:text-8xl font-extrabold leading-[0.95] tracking-tight text-slate-900 mb-8">
+              Building the bridge <br>
+              <span class="gradient-text">from patient to partner.</span>
+            </h1>
+            <p class="text-xl lg:text-2xl text-slate-600 leading-relaxed mb-10 max-w-2xl">
+              A structured program that helps young people with Crohn's take charge of their health, from doctor visits to insurance forms — with mentors who have been there.
+            </p>
+            
+            <div class="flex flex-wrap gap-4 mb-16">
+              <a href="#get-involved" onclick="showPage('get-involved')" class="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-gradient-to-r from-teal-600 to-teal-800 text-white font-bold shadow-soft hover:shadow-card-hover hover:-translate-y-1 transition-all">
+                Join the Program
+                <i class="fa-solid fa-arrow-right-long"></i>
+              </a>
+              <a href="#mentorship" onclick="showPage('mentorship')" class="inline-flex items-center gap-2.5 px-8 py-4 rounded-full bg-white text-slate-800 font-bold border border-slate-200 shadow-sm hover:border-teal-300 hover:shadow-md hover:-translate-y-1 transition-all">
+                Become a Mentor
+                <i class="fa-solid fa-handshake-simple"></i>
+              </a>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-2xl">
+              <div class="bg-white/60 backdrop-blur-sm rounded-3xl p-6 border border-white/40 shadow-card">
+                <div class="w-12 h-12 rounded-2xl bg-teal-100 text-teal-700 flex items-center justify-center mb-4 text-xl">
+                  <i class="fa-solid fa-user-doctor"></i>
+                </div>
+                <h3 class="font-display font-bold text-lg mb-1">Mentorship</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">Paired 1:1 with someone who's navigated adult care before.</p>
+              </div>
+              <div class="bg-white/60 backdrop-blur-sm rounded-3xl p-6 border border-white/40 shadow-card">
+                <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mb-4 text-xl">
+                  <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <h3 class="font-display font-bold text-lg mb-1">Skills</h3>
+                  <p class="text-slate-600 text-sm leading-relaxed">Learn to manage meds, appointments, records, and insurance.</p>
+              </div>
+              <div class="bg-white/60 backdrop-blur-sm rounded-3xl p-6 border border-white/40 shadow-card">
+                <div class="w-12 h-12 rounded-2xl bg-coral-soft text-coral-default flex items-center justify-center mb-4 text-xl">
+                  <i class="fa-solid fa-heart-pulse"></i>
+                </div>
+                <h3 class="font-display font-bold text-lg mb-1">Community</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">A safe space to ask questions and build real confidence.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Overview / Program Pillars -->
+      <section class="max-w-6xl mx-auto px-6 lg:px-8 -mt-16 relative z-10">
+        <div class="bg-white rounded-5xl shadow-soft border border-teal-50/60 p-10 lg:p-14">
+          <div class="flex flex-col lg:flex-row gap-12 lg:gap-16 items-start">
+            <div class="lg:w-1/2">
+              <h2 class="font-display text-3xl lg:text-4xl font-extrabold text-slate-900 mb-6">Why Bridge exists</h2>
+              <p class="text-slate-600 leading-relaxed mb-4">
+                Most teens with Crohn's grow up with parents handling everything: scheduling appointments, calling insurance, tracking medications. Then one day, they're expected to do it all alone.
+              </p>
+              <p class="text-slate-600 leading-relaxed mb-6">
+                There is rarely a roadmap. Bridge fills that gap with a structured program, guided practice, and mentors who have walked the same path.
+              </p>
+              <a href="#mission" onclick="showPage('mission')" class="inline-flex items-center gap-2 text-teal-700 font-bold hover:text-teal-900 transition">
+                Read the full story <i class="fa-solid fa-arrow-right-long"></i>
+              </a>
+            </div>
+            <div class="lg:w-1/2 w-full">
+              <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&q=80" alt="Supportive conversation between young adult and mentor" class="w-full h-72 lg:h-96 object-cover rounded-4xl shadow-card">
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- OUR MISSION -->
+    <section id="mission" class="page-section transition-page hidden">
+      <div class="gradient-mesh pt-32 pb-20 lg:pt-40 lg:pb-28">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+          <div class="max-w-3xl mx-auto text-center mb-16">
+            <h2 class="font-display text-4xl lg:text-6xl font-extrabold text-slate-900 mb-6">Closing the care gap</h2>
+            <p class="text-xl text-slate-600">Bridge was built because no one should have to figure out adult healthcare alone.</p>
+          </div>
+
+          <div class="grid lg:grid-cols-3 gap-8 mb-20">
+            <article class="bg-white rounded-5xl p-10 shadow-card border border-slate-100 relative overflow-hidden">
+              <div class="absolute top-0 right-0 w-32 h-32 bg-teal-50 rounded-full -translate-y-1/2 translate-x-1/3"></div>
+              <div class="w-14 h-14 rounded-3xl bg-teal-50 text-teal-700 flex items-center justify-center text-2xl mb-6 shadow-sm">
+                <i class="fa-solid fa-child-reaching"></i>
+              </div>
+              <h3 class="font-display text-2xl font-bold mb-4">The Problem</h3>
+              <p class="text-slate-600 leading-relaxed">
+                Teens with Crohn's often go from fully supported pediatric care to being 100% responsible overnight. Many drop out of care, miss doses, or avoid calling doctors because the system feels overwhelming.
+              </p>
+            </article>
+
+            <article class="bg-white rounded-5xl p-10 shadow-card border border-slate-100 relative overflow-hidden">
+              <div class="absolute top-0 right-0 w-32 h-32 bg-amber-50 rounded-full -translate-y-1/2 translate-x-1/3"></div>
+              <div class="w-14 h-14 rounded-3xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl mb-6 shadow-sm">
+                <i class="fa-solid fa-bullseye"></i>
+              </div>
+              <h3 class="font-display text-2xl font-bold mb-4">Our Goal</h3>
+              <p class="text-slate-600 leading-relaxed">
+                We want every young person with Crohn's to feel confident managing their health, communicating with providers, navigating insurance, and making informed decisions.
+              </p>
+            </article>
+
+            <article class="bg-white rounded-5xl p-10 shadow-card border border-slate-100 relative overflow-hidden">
+              <div class="absolute top-0 right-0 w-32 h-32 bg-coral-soft rounded-full -translate-y-1/2 translate-x-1/3"></div>
+              <div class="w-14 h-14 rounded-3xl bg-coral-soft text-coral-default flex items-center justify-center text-2xl mb-6 shadow-sm">
+                <i class="fa-solid fa-people-holding"></i>
+              </div>
+              <h3 class="font-display text-2xl font-bold mb-4">How We Do It</h3>
+              <p class="text-slate-600 leading-relaxed">
+                Through structured learning modules, one-on-one mentorship from people with Crohn's, and a supportive community that understands exactly what you're going through.
+              </p>
+            </article>
+          </div>
+
+          <div class="bg-gradient-to-br from-teal-900 to-teal-950 rounded-5xl p-12 lg:p-16 text-white shadow-card overflow-hidden relative">
+            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=800&q=80" alt="Young woman smiling confidently" class="absolute top-0 right-0 w-1/3 h-full object-cover opacity-20 mix-blend-overlay">
+            <div class="relative z-10 max-w-2xl">
+              <blockquote class="font-display text-3xl lg:text-5xl font-extrabold leading-tight mb-8">
+                "I thought I was the only one. Then I met a mentor who knew exactly what I meant when I said I felt lost."
+              </blockquote>
+              <div class="flex items-center gap-4">
+                <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&q=80" alt="Former patient turned mentor" class="w-12 h-12 rounded-full object-cover ring-2 ring-teal-400">
+                <div>
+                  <p class="font-bold">Jordan Lee</p>
+                  <p class="text-teal-100 text-sm">Former patient, current mentor</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how-it-works" class="page-section transition-page hidden">
+      <div class="pt-32 pb-20 lg:pt-40 lg:pb-28 gradient-hero">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+          <div class="text-center max-w-3xl mx-auto mb-16">
+            <h2 class="font-display text-4xl lg:text-6xl font-extrabold text-slate-900 mb-6">Your journey, step by step</h2>
+            <p class="text-xl text-slate-600">From your first visit to full independence — here's how Bridge works with you.</p>
+          </div>
+
+          <div class="relative">
+            <!-- Timeline connector -->
+            <div class="hidden lg:block absolute top-20 left-0 right-0 h-0.5 bg-gradient-to-r from-teal-200 via-teal-300 to-teal-200 rounded-full mx-24"></div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-5 gap-8">
+              <div class="relative group">
+                <div class="bg-white rounded-4xl p-8 shadow-card border border-teal-50 h-full hover:shadow-card-hover transition-all lift">
+                  <div class="w-14 h-14 rounded-full bg-gradient-to-br from-teal-600 to-teal-800 text-white flex items-center justify-center font-display font-extrabold text-xl shadow-lg mb-6">1</div>
+                  <h3 class="font-display text-xl font-bold mb-3">Enroll</h3>
+                  <p class="text-slate-600 text-sm leading-relaxed">Sign up with a parent or guardian. It's free, confidential, and takes about 10 minutes.</p>
+                </div>
+                <div class="hidden lg:block absolute -bottom-4 left-1/2 -translate-x-1/2 w-8 h-8 bg-teal-100 rounded-full border-4 border-white z-10"></div>
+              </div>
+
+              <div class="relative group">
+                <div class="bg-white rounded-4xl p-8 shadow-card border border-teal-50 h-full hover:shadow-card-hover transition-all lift">
+                  <div class="w-14 h-14 rounded-full bg-gradient-to-br from-teal-600 to-teal-800 text-white flex items-center justify-center font-display font-extrabold text-xl shadow-lg mb-6">2</div>
+                  <h3 class="font-display text-xl font-bold mb-3">Get Matched</h3>
+                  <p class="text-slate-600 text-sm leading-relaxed">We pair you with a mentor who also has Crohn's and understands your experience firsthand.</p>
+                </div>
+                <div class="hidden lg:block absolute -bottom-4 left-1/2 -translate-x-1/2 w-8 h-8 bg-teal-100 rounded-full border-4 border-white z-10"></div>
+              </div>
+
+              <div class="relative group">
+                <div class="bg-white rounded-4xl p-8 shadow-card border border-teal-50 h-full hover:shadow-card-hover transition-all lift">
+                  <div class="w-14 h-14 rounded-full bg-gradient-to-br from-teal-600 to-teal-800 text-white flex items-center justify-center font-display font-extrabold text-xl shadow-lg mb-6">3</div>
+                  <h3 class="font-display text-xl font-bold mb-3">Learn</h3>
+                  <p class="text-slate-600 text-sm leading-relaxed">Work through interactive modules on meds, appointments, insurance, and self-advocacy.</p>
+                </div>
+                <div class="hidden lg:block absolute -bottom-4 left-1/2 -translate-x-1/2 w-8 h-8 bg-teal-100 rounded-full border-4 border-white z-10"></div>
+              </div>
+
+              <div class="relative group">
+                <div class="bg-white rounded-4xl p-8 shadow-card border border-teal-50 h-full hover:shadow-card-hover transition-all lift">
+                  <div class="w-14 h-14 rounded-full bg-gradient-to-br from-teal-600 to-teal-800 text-white flex items-center justify-center font-display font-extrabold text-xl shadow-lg mb-6">4</div>
+                  <h3 class="font-display text-xl font-bold mb-3">Practice</h3>
+                  <p class="text-slate-600 text-sm leading-relaxed">Build real independence milestones with your mentor, from scheduling appointments to asking questions.</p>
+                </div>
+                <div class="hidden lg:block absolute -bottom-4 left-1/2 -translate-x-1/2 w-8 h-8 bg-teal-100 rounded-full border-4 border-white z-10"></div>
+              </div>
+
+              <div class="relative group">
+                <div class="bg-white rounded-4xl p-8 shadow-card border border-teal-50 h-full hover:shadow-card-hover transition-all lift">
+                  <div class="w-14 h-14 rounded-full bg-gradient-to-br from-teal-600 to-teal-800 text-white flex items-center justify-center font-display font-extrabold text-xl shadow-lg mb-6">5</div>
+                  <h3 class="font-display text-xl font-bold mb-3">Graduate</h3>
+                  <p class="text-slate-600 text-sm leading-relaxed">Leave the program with a personalized toolkit and the confidence to manage your care independently.</p>
+                </div>
+                <div class="hidden lg:block absolute -bottom-4 left-1/2 -translate-x-1/2 w-8 h-8 bg-amber-300 rounded-full border-4 border-white z-10 shadow-md"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENTORSHIP -->
+    <section id="mentorship" class="page-section transition-page hidden">
+      <div class="pt-32 pb-20 lg:pt-40 lg:pb-28 gradient-mesh">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+          <div class="max-w-3xl mb-16">
+            <h2 class="font-display text-4xl lg:text-6xl font-extrabold text-slate-900 mb-6">A mentor who gets it</h2>
+            <p class="text-xl text-slate-600">Every teen is paired with a mentor who also lives with Crohn's. Think of them as a college counselor for navigating life with chronic illness — not a doctor, just someone who's been there.</p>
+          </div>
+
+          <div class="grid lg:grid-cols-2 gap-12 mb-20">
+            <div>
+              <h3 class="font-display text-2xl font-bold mb-6">Meet some mentors</h3>
+              <div class="grid sm:grid-cols-2 gap-6">
+                <article class="bg-white rounded-4xl p-6 shadow-card border border-slate-100 lift">
+                  <div class="flex items-center gap-4 mb-4">
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200&q=80" alt="Jordan" class="w-14 h-14 rounded-full object-cover ring-2 ring-teal-100">
+                    <div>
+                      <h4 class="font-display font-bold text-lg">Jordan L.</h4>
+                      <p class="text-xs font-semibold text-teal-600 uppercase tracking-wide">Mentor since 2022</p>
+                    </div>
+                  </div>
+                  <p class="text-slate-600 text-sm leading-relaxed mb-4">Former Bridge participant, now 21 and studying public health. Jordan specializes in helping teens prepare for college healthcare transitions.</p>
+                  <div class="flex gap-2 flex-wrap">
+                    <span class="px-2.5 py-1 bg-teal-50 text-teal-700 rounded-lg text-xs font-semibold">Insurance 101</span>
+                    <span class="px-2.5 py-1 bg-teal-50 text-teal-700 rounded-lg text-xs font-semibold">Self-Advocacy</span>
+                  </div>
+                </article>
+
+                <article class="bg-white rounded-4xl p-6 shadow-card border border-slate-100 lift">
+                  <div class="flex items-center gap-4 mb-4">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&q=80" alt="Sam" class="w-14 h-14 rounded-full object-cover ring-2 ring-teal-100">
+                    <div>
+                      <h4 class="font-display font-bold text-lg">Sam R.</h4>
+                      <p class="text-xs font-semibold text-teal-600 uppercase tracking-wide">Mentor since 2023</p>
+                    </div>
+                  </div>
+                  <p class="text-slate-600 text-sm leading-relaxed mb-4">A nursing student who understands both sides of the exam room. Sam is great at explaining medication routines in plain language.</p>
+                  <div class="flex gap-2 flex-wrap">
+                    <span class="px-2.5 py-1 bg-teal-50 text-teal-700 rounded-lg text-xs font-semibold">Medications</span>
+                    <span class="px-2.5 py-1 bg-teal-50 text-teal-700 rounded-lg text-xs font-semibold">Appointments</span>
+                  </div>
+                </article>
+              </div>
+
+              <div class="mt-8 bg-gradient-to-r from-teal-900 to-teal-950 rounded-4xl p-8 text-white shadow-soft relative overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1529333166437-7750a6dd5a70?w=600&q=80" alt="Community" class="absolute -right-10 -bottom-10 w-64 h-64 object-cover opacity-20 mix-blend-overlay rounded-full">
+                <h4 class="font-display text-xl font-bold mb-2">Become a mentor</h4>
+                <p class="text-teal-100 text-sm mb-6">Have you been through the transition before? We're always looking for mentors 18+ who want to support the next generation.</p>
+                <button onclick="openModal('mentor-request')" class="px-6 py-3 rounded-full bg-white text-teal-800 font-bold shadow-md hover:bg-teal-50 transition">Request to Mentor</button>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="font-display text-2xl font-bold mb-6">How the connection works</h3>
+              <div class="bg-white rounded-5xl shadow-card border border-slate-100 p-8 lg:p-10">
+                <ul class="space-y-6">
+                  <li class="flex gap-4">
+                    <span class="w-10 h-10 shrink-0 rounded-full bg-teal-100 text-teal-700 flex items-center justify-center font-bold">1</span>
+                    <div>
+                      <h4 class="font-bold text-slate-900">Match Based on Experience</h4>
+                      <p class="text-sm text-slate-600">We pair you with a mentor based on interests, goals, and where you are in your health journey.</p>
+                    </div>
+                  </li>
+                  <li class="flex gap-4">
+                    <span class="w-10 h-10 shrink-0 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center font-bold">2</span>
+                    <div>
+                      <h4 class="font-bold text-slate-900">Weekly Check-Ins</h4>
+                      <p class="text-sm text-slate-600">Short, friendly conversations to review progress, talk through challenges, and plan next steps.</p>
+                    </div>
+                  </li>
+                  <li class="flex gap-4">
+                    <span class="w-10 h-10 shrink-0 rounded-full bg-coral-soft text-coral-default flex items-center justify-center font-bold">3</span>
+                    <div>
+                      <h4 class="font-bold text-slate-900">Real Talk</h4>
+                      <p class="text-sm text-slate-600">Mentors share their own stories so you know you're not alone — and that independence is possible.</p>
+                    </div>
+                  </li>
+                </ul>
+                
+                <div class="mt-10 pt-8 border-t border-slate-100">
+                  <button onclick="openModal('request-mentor')" class="w-full py-4 rounded-full bg-gradient-to-r from-teal-600 to-teal-800 text-white font-bold text-lg shadow-soft hover:shadow-card-hover transition-all hover:-translate-y-0.5">
+                    Request a Mentor
+                  </button>
+                  <p class="text-center text-xs text-slate-400 mt-4">Usually matched within 3-5 business days.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LEARNING HUB -->
+    <section id="learning-hub" class="page-section transition-page hidden">
+      <div class="pt-32 pb-20 lg:pt-40 lg:pb-28 gradient-hero">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+          <div class="max-w-3xl mb-16">
+            <h2 class="font-display text-4xl lg:text-6xl font-extrabold text-slate-900 mb-6">Learning Hub</h2>
+            <p class="text-xl text-slate-600">Short, interactive modules designed specifically for teens navigating Crohn's. No medical jargon — just clear, practical skills.</p>
+          </div>
+
+          <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+            <button onclick="openModule('medications')" class="text-left bg-white rounded-4xl p-8 shadow-card border border-slate-100 hover:shadow-card-hover transition-all lift group">
+              <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-700 flex items-center justify-center text-xl mb-5 shadow-sm group-hover:bg-teal-600 group-hover:text-white transition-colors">
+                <i class="fa-solid fa-pills"></i>
+              </div>
+              <h3 class="font-display font-bold text-xl mb-2">Understanding Your Medications</h3>
+              <p class="text-slate-500 text-sm mb-4">What each prescription does, how to track doses, and what to do if you miss one.</p>
+              <div class="flex items-center gap-2 text-teal-600 text-sm font-semibold">
+                Open Module <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </button>
+
+            <button onclick="openModule('appointments')" class="text-left bg-white rounded-4xl p-8 shadow-card border border-slate-100 hover:shadow-card-hover transition-all lift group">
+              <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl mb-5 shadow-sm group-hover:bg-amber-500 group-hover:text-white transition-colors">
+                <i class="fa-solid fa-stethoscope"></i>
+              </div>
+              <h3 class="font-display font-bold text-xl mb-2">How to Prep for a Doctor's Appointment</h3>
+              <p class="text-slate-500 text-sm mb-4">What to bring, what to ask, and how to describe symptoms clearly.</p>
+              <div class="flex items-center gap-2 text-amber-600 text-sm font-semibold">
+                Open Module <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </button>
+
+            <button onclick="openModule('insurance')" class="text-left bg-white rounded-4xl p-8 shadow-card border border-slate-100 hover:shadow-card-hover transition-all lift group">
+              <div class="w-12 h-12 rounded-2xl bg-coral-soft text-coral-default flex items-center justify-center text-xl mb-5 shadow-sm group-hover:bg-rose-400 group-hover:text-white transition-colors">
+                <i class="fa-solid fa-id-card-clip"></i>
+              </div>
+              <h3 class="font-display font-bold text-xl mb-2">Insurance Basics 101</h3>
+              <p class="text-slate-500 text-sm mb-4">Terms, forms, and how to call your provider without panicking.</p>
+              <div class="flex items-center gap-2 text-rose-400 text-sm font-semibold">
+                Open Module <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </button>
+
+            <button onclick="openModule('advocacy')" class="text-left bg-white rounded-4xl p-8 shadow-card border border-slate-100 hover:shadow-card-hover transition-all lift group">
+              <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-700 flex items-center justify-center text-xl mb-5 shadow-sm group-hover:bg-teal-600 group-hover:text-white transition-colors">
+                <i class="fa-solid fa-bullhorn"></i>
+              </div>
+              <h3 class="font-display font-bold text-xl mb-2">Self-Advocacy & Accommodations</h3>
+              <p class="text-slate-500 text-sm mb-4">How to ask for what you need at school, work, or in medical settings.</p>
+              <div class="flex items-center gap-2 text-teal-600 text-sm font-semibold">
+                Open Module <i class="fa-solid fa-arrow-right group-hover:translate-x-1 transition-transform"></i>
+              </div>
+            </button>
+          </div>
+
+          <!-- Expanded Module Preview -->
+          <div id="module-preview" class="bg-white rounded-5xl shadow-card border border-slate-100 overflow-hidden">
+            <div class="p-1 bg-gradient-to-r from-teal-600 via-teal-700 to-amber-400"></div>
+            <div class="p-10 lg:p-14">
+              <div class="flex items-center gap-3 mb-6">
+                <span class="px-3 py-1 rounded-full bg-teal-50 text-teal-700 text-xs font-bold uppercase tracking-wide">Module 1 of 6</span>
+                <span class="text-xs text-slate-400 font-medium">Estimated: 15 minutes</span>
+              </div>
+              <h3 class="font-display text-3xl lg:text-4xl font-extrabold text-slate-900 mb-6">Understanding Your Medications</h3>
+              
+              <div class="prose prose-lg text-slate-600 max-w-none mb-8">
+                <p>This module walks you through the basic types of Crohn's medications, how to read a prescription label, and how to build a simple tracking routine that works for your schedule.</p>
+                <ul class="list-none pl-0 space-y-3 mt-4">
+                  <li class="flex items-start gap-3 bg-slate-50 p-4 rounded-2xl">
+                    <i class="fa-solid fa-check-circle text-teal-600 mt-1"></i>
+                    <span><strong>Know your meds:</strong> What they do, common side effects, and when to call your doctor.</span>
+                  </li>
+                  <li class="flex items-start gap-3 bg-slate-50 p-4 rounded-2xl">
+                    <i class="fa-solid fa-check-circle text-teal-600 mt-1"></i>
+                    <span><strong>Track doses:</strong> Tools and habits to stay consistent without feeling overwhelmed.</span>
+                  </li>
+                  <li class="flex items-start gap-3 bg-slate-50 p-4 rounded-2xl">
+                    <i class="fa-solid fa-check-circle text-teal-600 mt-1"></i>
+                    <span><strong>Missed a dose?</strong> A calm, clear plan for what to do next.</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="w-full bg-slate-100 rounded-full h-3 mb-2 overflow-hidden">
+                <div class="bg-gradient-to-r from-teal-500 to-teal-600 h-3 rounded-full" style="width: 25%"></div>
+              </div>
+              <div class="flex items-center justify-between text-sm text-slate-400 mb-8">
+                <span>Progress: 25%</span>
+                <span>Module saved</span>
+              </div>
+
+              <button onclick="alert('In the live app, this opens the interactive module. For this demo, please imagine the screen transitioning!')" class="inline-flex items-center gap-3 px-8 py-4 rounded-full bg-gradient-to-r from-teal-600 to-teal-800 text-white font-bold shadow-soft hover:shadow-card-hover transition-all">
+                Continue Module
+                <i class="fa-solid fa-arrow-right-long"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUPPORT / CALL LINE -->
+    <section id="support" class="page-section transition-page hidden">
+      <div class="pt-32 pb-20 lg:pt-40 lg:pb-28 gradient-mesh">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+          <div class="grid lg:grid-cols-2 gap-12">
+            <div>
+              <h2 class="font-display text-4xl lg:text-6xl font-extrabold text-slate-900 mb-6">Support Line</h2>
+              <p class="text-xl text-slate-600 mb-8">Questions don't keep business hours. Whether you're feeling overwhelmed or just need a quick answer, our support line is here.</p>
+              
+              <div class="bg-white rounded-4xl p-8 shadow-card border border-slate-100 mb-8">
+                <h3 class="font-display text-xl font-bold mb-6">Hours of Operation</h3>
+                <ul class="space-y-4">
+                  <li class="flex justify-between items-center border-b border-slate-50 pb-3">
+                    <span class="font-medium text-slate-700">Mon – Fri</span>
+                    <span class="font-bold text-teal-700">9am – 7pm ET</span>
+                  </li>
+                  <li class="flex justify-between items-center border-b border-slate-50 pb-3">
+                    <span class="font-medium text-slate-700">Saturday</span>
+                    <span class="font-bold text-teal-700">10am – 4pm ET</span>
+                  </li>
+                  <li class="flex justify-between items-center">
+                    <span class="font-medium text-slate-700">Sunday</span>
+                    <span class="font-bold text-slate-400">Closed (Emergency lines open)</span>
+                  </li>
+                </ul>
+                <div class="mt-6 pt-6 border-t border-slate-100">
+                  <a href="tel:+15551234567" class="flex items-center gap-3 text-teal-700 hover:text-teal-900 transition">
+                    <i class="fa-solid fa-phone-flip text-xl"></i>
+                    <div>
+                      <p class="text-xs text-slate-500 uppercase tracking-wide">Call or Text</p>
+                      <p class="font-display font-bold text-xl">1-555-123-4567</p>
+                    </div>
+                  </a>
+                </div>
+              </div>
+
+              <div class="bg-gradient-to-tr from-teal-900 to-teal-950 rounded-4xl p-8 text-white shadow-card relative overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=600&q=80" alt="Friendly support staff" class="absolute -right-10 -bottom-16 w-64 h-64 object-cover opacity-20 rounded-full">
+                <h3 class="font-display text-xl font-bold mb-3">Not an emergency line</h3>
+                <p class="text-teal-100 text-sm leading-relaxed">If you are experiencing a medical emergency, please call 911 or go to your nearest emergency room. This line is for guidance, questions, and connection.</p>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="font-display text-2xl font-bold mb-6">Send a Message</h3>
+              <form onsubmit="event.preventDefault(); this.innerHTML='<div class=\'text-center py-12\'><i class=\'fa-solid fa-paper-plane text-4xl text-teal-600 mb-4\'></i><h4 class=\'font-display font-bold text-xl mb-2\'>Message Sent!</h4><p class=\'text-slate-500\'>We will get back to you within one business day.</p></div>';" class="bg-white rounded-4xl p-8 lg:p-10 shadow-card border border-slate-100">
+                <div class="mb-6">
+                  <label for="name-s" class="block text-sm font-bold text-slate-800 mb-2">Name</label>
+                  <input type="text" id="name-s" class="w-full px-5 py-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-200 focus:border-teal-400 transition" placeholder="Your name">
+                </div>
+                <div class="mb-6">
+                  <label for="email-s" class="block text-sm font-bold text-slate-800 mb-2">Email</label>
+                  <input type="email" id="email-s" class="w-full px-5 py-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-200 focus:border-teal-400 transition" placeholder="you@email.com">
+                </div>
+                <div class="mb-6">
+                  <label for="msg-s" class="block text-sm font-bold text-slate-800 mb-2">What's on your mind?</label>
+                  <textarea id="msg-s" rows="4" class="w-full px-5 py-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-200 focus:border-teal-400 transition resize-none" placeholder="Ask a question, share a concern, or just say hello..."></textarea>
+                </div>
+                <button type="submit" class="w-full py-4 rounded-full bg-gradient-to-r from-teal-600 to-teal-800 text-white font-bold shadow-soft hover:shadow-card-hover transition-all">
+                  Send Message
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GET INVOLVED / CONTACT -->
+    <section id="get-involved" class="page-section transition-page hidden">
+      <div class="pt-32 pb-20 lg:pt-40 lg:pb-28 gradient-hero">
+        <div class="max-w-6xl mx-auto px-6 lg:px-8">
+          <div class="max-w-3xl mx-auto text-center mb-16">
+            <h2 class="font-display text-4xl lg:text-6xl font-extrabold text-slate-900 mb-6">Get Involved</h2>
+            <p class="text-xl text-slate-600">Whether you're a teen ready for support, an adult who wants to guide, or someone who wants to help sustain this work — there's a place for you here.</p>
+          </div>
+
+          <div class="grid md:grid-cols-3 gap-8 mb-16">
+            <div class="bg-white rounded-5xl p-10 shadow-card border border-slate-100">
+              <div class="w-14 h-14 rounded-3xl bg-teal-50 text-teal-700 flex items-center justify-center text-2xl mb-6 shadow-sm">
+                <i class="fa-solid fa-user-plus"></i>
+              </div>
+              <h3 class="font-display text-xl font-bold mb-3">Enroll as a Participant</h3>
+              <p class="text-slate-600 text-sm mb-6">Join the program, get matched with a mentor, and start building your independence.</p>
+              <button onclick="openModal('enroll')" class="w-full py-3.5 rounded-full bg-gradient-to-r from-teal-600 to-teal-800 text-white font-bold shadow-md hover:shadow-lg transition">Join the Program</button>
+            </div>
+
+            <div class="bg-white rounded-5xl p-10 shadow-card border border-slate-100">
+              <div class="w-14 h-14 rounded-3xl bg-amber-50 text-amber-600 flex items-center justify-center text-2xl mb-6 shadow-sm">
+                <i class="fa-solid fa-hand-holding-heart"></i>
+              </div>
+              <h3 class="font-display text-xl font-bold mb-3">Become a Mentor</h3>
+              <p class="text-slate-600 text-sm mb-6">Share your experience. Guide a teen through the transition into adult care.</p>
+              <button onclick="openModal('mentor-request')" class="w-full py-3.5 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 text-white font-bold shadow-md hover:shadow-lg transition">Apply to Mentor</button>
+            </div>
+
+            <div class="bg-white rounded-5xl p-10 shadow-card border border-slate-100">
+              <div class="w-14 h-14 rounded-3xl bg-coral-soft text-coral-default flex items-center justify-center text-2xl mb-6 shadow-sm">
+                <i class="fa-solid fa-gift"></i>
+              </div>
+              <h3 class="font-display text-xl font-bold mb-3">Donate</h3>
+              <p class="text-slate-600 text-sm mb-6">Help us keep the program free, accessible, and growing for more teens every year.</p>
+              <button onclick="alert('In the live site, this opens a secure donation portal. For this prototype, thank you for your interest!')" class="w-full py-3.5 rounded-full bg-gradient-to-r from-rose-400 to-rose-500 text-white font-bold shadow-md hover:shadow-lg transition">Make a Gift</button>
+            </div>
+          </div>
+
+          <div class="grid lg:grid-cols-2 gap-12">
+            <div>
+              <h3 class="font-display text-2xl font-bold mb-6">Program Enrollment</h3>
+              <form onsubmit="event.preventDefault(); this.innerHTML='<div class=\'text-center py-12 bg-teal-50 rounded-3xl border border-teal-100\'><i class=\'fa-solid fa-check-circle text-5xl text-teal-600 mb-4\'></i><h4 class=\'font-display font-bold text-2xl mb-2\'>Enrollment Submitted!</h4><p class=\'text-slate-600\'>Our team will reach out within 2 business days.</p></div>';" class="bg-white rounded-4xl p-8 lg:p-10 shadow-card border border-slate-100">
+                <div class="grid sm:grid-cols-2 gap-4 mb-4">
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">First Name</label>
+                    <input type="text" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-200 transition" placeholder="Alex">
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Age</label>
+                    <input type="number" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-200 transition" placeholder="16">
+                  </div>
+                </div>
+                <div class="mb-6">
+                  <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Parent / Guardian Email</label>
+                  <input type="email" class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-200 transition" placeholder="parent@email.com">
+                </div>
+                <button type="submit" class="w-full py-4 rounded-full bg-gradient-to-r from-teal-600 to-teal-800 text-white font-bold shadow-md hover:shadow-lg transition">Submit Enrollment</button>
+              </form>
+            </div>
+
+            <div>
+              <h3 class="font-display text-2xl font-bold mb-6">Contact Us</h3>
+              <div class="bg-white rounded-4xl p-8 lg:p-10 shadow-card border border-slate-100">
+                <p class="text-slate-600 mb-6">Have questions about the program, volunteering, or partnerships? We'd love to hear from you.</p>
+                <a href="mailto:hello@bridge-health.org" class="inline-flex items-center gap-3 px-6 py-3.5 rounded-full bg-teal-50 text-teal-700 font-bold hover:bg-teal-100 transition mb-4">
+                  <i class="fa-solid fa-envelope"></i> hello@bridge-health.org
+                </a>
+                <p class="text-xs text-slate-400">Typical response time: 1-2 business days.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 text-slate-300 pt-16 pb-8">
+    <div class="max-w-6xl mx-auto px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-start justify-between gap-12 mb-12">
+        <div>
+          <a href="#home" onclick="showPage('home')" class="flex items-center gap-3 mb-4">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-600 to-teal-800 text-white flex items-center justify-center shadow-md">
+              <i class="fa-solid fa-bridge-water text-lg"></i>
+            </div>
+            <span class="font-display font-bold text-xl text-white">Bridge</span>
+          </a>
+          <p class="text-sm text-slate-400 max-w-xs">A nonprofit helping teens with Crohn's transition to independent, confident adult care.</p>
+        </div>
+        <div class="flex gap-16">
+          <div>
+            <h4 class="font-display font-bold text-white mb-4">Program</h4>
+            <ul class="space-y-2 text-sm">
+              <li><a href="#mission" onclick="showPage('mission')" class="hover:text-teal-300 transition">Our Mission</a></li>
+              <li><a href="#how-it-works" onclick="showPage('how-it-works')" class="hover:text-teal-300 transition">How It Works</a></li>
+              <li><a href="#learning-hub" onclick="showPage('learning-hub')" class="hover:text-teal-300 transition">Learning Hub</a></li>
+              <li><a href="#support" onclick="showPage('support')" class="hover:text-teal-300 transition">Support</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-display font-bold text-white mb-4">Connect</h4>
+            <ul class="space-y-2 text-sm">
+              <li><a href="#mentorship" onclick="showPage('mentorship')" class="hover:text-teal-300 transition">Mentorship</a></li>
+              <li><a href="#get-involved" onclick="showPage('get-involved')" class="hover:text-teal-300 transition">Get Involved</a></li>
+              <li><a href="#get-involved" onclick="showPage('get-involved')" class="hover:text-teal-300 transition">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>Bridge Nonprofit Organization. All rights reserved.</p>
+        <p>Designed for patient advocacy presentation.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modals -->
+  <div id="modal-overlay" onclick="closeModal()" class="fixed inset-0 z-[60] bg-slate-900/60 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300" aria-hidden="true"></div>
+  
+  <div id="modal-request-mentor" class="fixed inset-0 z-[70] flex items-center justify-center p-6 pointer-events-none" role="dialog" aria-modal="true" aria-labelledby="m-mentor-title">
+    <div onclick="event.stopPropagation()" class="bg-white rounded-5xl shadow-2xl w-full max-w-lg p-8 lg:p-10 transform scale-95 opacity-0 transition-all duration-300 pointer-events-auto">
+      <div class="flex items-center justify-between mb-6">
+        <h2 id="m-mentor-title" class="font-display text-2xl font-extrabold text-slate-900">Request a Mentor</h2>
+        <button onclick="closeModal()" class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 hover:bg-slate-200 transition" aria-label="Close modal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form onsubmit="event.preventDefault(); closeModal(); alert('Mentor request submitted! A coordinator will contact you.');" class="space-y-4">
+        <label class="block">
+          <span class="text-sm font-bold text-slate-700">Your Name</span>
+          <input type="text" class="mt-1.5 w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-200 transition" placeholder="Jordan L." required>
+        </label>
+        <label class="block">
+          <span class="text-sm font-bold text-slate-700">Email</span>
+          <input type="email" class="mt-1.5 w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-200 transition" placeholder="jordan@email.com" required>
+        </label>
+        <label class="block">
+          <span class="text-sm font-bold text-slate-700">What are you hoping to work on?</span>
+          <textarea rows="3" class="mt-1.5 w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-200 transition" placeholder="Appointments, insurance, medication tracking..." required></textarea>
+        </label>
+        <button type="submit" class="w-full py-4 rounded-full bg-gradient-to-r from-teal-600 to-teal-800 text-white font-bold shadow-md hover:shadow-lg transition">Submit Request</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-enroll" class="fixed inset-0 z-[70] flex items-center justify-center p-6 pointer-events-none" role="dialog" aria-modal="true" aria-labelledby="m-enroll-title">
+    <div onclick="event.stopPropagation()" class="bg-white rounded-5xl shadow-2xl w-full max-w-md p-8 lg:p-10 transform scale-95 opacity-0 transition-all duration-300 pointer-events-auto">
+      <div class="flex items-center justify-between mb-6">
+        <h2 id="m-enroll-title" class="font-display text-2xl font-extrabold text-slate-900">Join the Program</h2>
+        <button onclick="closeModal()" class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 hover:bg-slate-200 transition" aria-label="Close modal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form onsubmit="event.preventDefault(); closeModal(); alert('Enrollment submitted! A coordinator will reach out within 2 business days.');" class="space-y-4">
+        <label class="block">
+          <span class="text-sm font-bold text-slate-700">Full Name</span>
+          <input type="text" class="mt-1.5 w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-200 transition" required>
+        </label>
+        <label class="block">
+          <span class="text-sm font-bold text-slate-700">Age</span>
+          <input type="number" class="mt-1.5 w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-200 transition" required>
+        </label>
+        <label class="block">
+          <span class="text-sm font-bold text-slate-700">Guardian / Parent Email</span>
+          <input type="email" class="mt-1.5 w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-200 transition" required>
+        </label>
+        <button type="submit" class="w-full py-4 rounded-full bg-gradient-to-r from-teal-600 to-teal-800 text-white font-bold shadow-md hover:shadow-lg transition">Enroll Now</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-mentor-request" class="fixed inset-0 z-[70] flex items-center justify-center p-6 pointer-events-none" role="dialog" aria-modal="true" aria-labelledby="m-ment-title">
+    <div onclick="event.stopPropagation()" class="bg-white rounded-5xl shadow-2xl w-full max-w-md p-8 lg:p-10 transform scale-95 opacity-0 transition-all duration-300 pointer-events-auto">
+      <div class="flex items-center justify-between mb-6">
+        <h2 id="m-ment-title" class="font-display text-2xl font-extrabold text-slate-900">Mentor Application</h2>
+        <button onclick="closeModal()" class="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 hover:bg-slate-200 transition" aria-label="Close modal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form onsubmit="event.preventDefault(); closeModal(); alert('Application submitted! Our coordinator will be in touch.');" class="space-y-4">
+        <label class="block">
+          <span class="text-sm font-bold text-slate-700">Name</span>
+          <input type="text" class="mt-1.5 w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-200 transition" required>
+        </label>
+        <label class="block">
+          <span class="text-sm font-bold text-slate-700">Email</span>
+          <input type="email" class="mt-1.5 w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-200 transition" required>
+        </label>
+        <label class="block">
+          <span class="text-sm font-bold text-slate-700">Why do you want to mentor?</span>
+          <textarea rows="3" class="mt-1.5 w-full px-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-teal-200 transition" placeholder="Share your story..." required></textarea>
+        </label>
+        <button type="submit" class="w-full py-4 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 text-white font-bold shadow-md hover:shadow-lg transition">Apply to Mentor</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Page router
+    function showPage(pageId) {
+      document.querySelectorAll('.page-section').forEach(el => {
+        el.classList.add('hidden');
+        el.classList.remove('block');
+      });
+      const target = document.getElementById(pageId);
+      if (target) {
+        target.classList.remove('hidden');
+        target.classList.add('block');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      // Update nav state
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.remove('bg-white', 'text-teal-800');
+        link.classList.add('text-slate-600');
+      });
+    }
+
+    // Mobile menu
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    // Modals
+    function openModal(id) {
+      document.getElementById('modal-overlay').classList.remove('hidden');
+      setTimeout(() => document.getElementById('modal-overlay').classList.remove('opacity-0'), 10);
+      
+      const modal = document.getElementById('modal-' + id);
+      if (modal) {
+        modal.querySelector('.bg-white').classList.remove('scale-95', 'opacity-0');
+        modal.querySelector('.bg-white').classList.add('scale-100', 'opacity-100');
+      }
+    }
+
+    function closeModal() {
+      document.getElementById('modal-overlay').classList.add('opacity-0');
+      setTimeout(() => document.getElementById('modal-overlay').classList.add('hidden'), 300);
+      
+      document.querySelectorAll('[id^="modal-"]').forEach(m => {
+        if (m.classList.contains('fixed') && m.id !== 'modal-overlay') {
+          const inner = m.querySelector('.bg-white');
+          if (inner) {
+            inner.classList.remove('scale-100', 'opacity-100');
+            inner.classList.add('scale-95', 'opacity-0');
+          }
+        }
+      });
+    }
+
+    // Module preview setup
+    const modules = {
+      medications: { title: "Understanding Your Medications", desc: "What each prescription does, how to track doses, and what to do if you miss one.", color: "teal" },
+      appointments: { title: "How to Prep for a Doctor's Appointment", desc: "What to bring, what to ask, and how to describe symptoms clearly.", color: "amber" },
+      insurance: { title: "Insurance Basics 101", desc: "Terms, forms, and how to call your provider without panicking.", color: "rose" },
+      advocacy: { title: "Self-Advocacy & Accommodations", desc: "How to ask for what you need at school, work, or in medical settings.", color: "teal" }
+    };
+
+    function openModule(key) {
+      const m = modules[key];
+      if (!m) return;
+      const box = document.getElementById('module-preview');
+      const content = box.querySelector('.p-10');
+      // Update title and description in preview
+      const titleEl = content.querySelector('h3');
+      const descEl = content.querySelector('.prose p');
+      if (titleEl) titleEl.textContent = m.title;
+      // Simple visual cue that module changed
+      const tag = content.querySelector('.bg-teal-50');
+      if (tag) tag.textContent = "Module Open";
+    }
+  </script>
+</body>
+</html>
